@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생성형 AI 활용 전략 — AI 연구실 해설</title>
+<meta name="description" content="강의 '생성형 AI 활용 전략' 교안을 박사·조수(하루)·초파리 연구원·Money-Robo가 진행하는 인터랙티브 해설 페이지로 옮긴 시리즈 목차">
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생성형 AI 활용 전략 — AI 연구실 해설">
+<meta property="og:description" content="교안 한 장을 계산기·대결·퀴즈가 있는 해설 페이지로 읽는다">
+<meta property="og:image" content="og_06.webp">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;
+  --gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--accent:#c48a5a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.cover{position:relative;margin:0;aspect-ratio:16/9;max-height:62vh;width:100%;overflow:hidden;background:linear-gradient(160deg,#1b1533,#13141f);border-bottom:1px solid var(--rule)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(19,20,31,.9))}
+@media (max-width:600px){.cover{max-height:none}}
+header.hero{padding:36px 0 12px}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+.byline{color:var(--muted);font-size:14px}
+.lead{color:var(--muted);max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--gfp);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card,a.card:hover{transition:none;transform:none}}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;flex:none}
+.card .ph{aspect-ratio:3/2;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1c1e2d 0 14px,#202336 14px 28px);color:var(--muted);font-size:14px}
+.card .body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.chap{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--amber);font-weight:700}
+.chap i{display:inline-grid;place-items:center;width:30px;height:33px;background:var(--panel2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-style:normal;font-size:14px}
+.card h3{margin:0;font-size:18px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--rule)}
+.tags span.on{color:var(--gfp);border-color:rgba(94,227,156,.45)}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cast div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.cast b{display:block}
+.cast span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.how b{color:var(--amber)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:28px 0 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="cover" data-img="cover_index">
+  <img src="cover_06_960.webp" width="960" height="540" alt="밤의 연구실에서 네 캐릭터가 카페 카운터와 쇼핑몰 책상 사이의 여덟 칸 빈 주문 카드를 바라보는 표지" fetchpriority="high" decoding="async">
+</header>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">AI 연구실 해설 · 강의 시리즈</div>
+  <h1>생성형 AI 활용 전략</h1>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표)</p>
+  <p class="lead">강의 교안 한 장을 해설 페이지 하나로 옮겼습니다. 박사·조수(하루)·초파리 연구원·Money-Robo가 진행하고, 계산기를 직접 움직여 보고, 두 캐릭터의 대결로 핵심을 확인합니다. 페이지마다 설치 없이 브라우저에서 바로 열립니다.</p>
+</div></header>
+
+<main class="wrap">
+  <h2>목차</h2>
+  <div class="grid">
+    <a class="card" href="06_prompt_startup.html">
+      <img src="thumb_06.webp" width="600" height="400" alt="여덟 칸 주문 카드 앞의 네 캐릭터" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="chap"><i>6</i>제6장 · 프롬프트 엔지니어링 활용</span>
+        <h3>프롬프트로 창업하기 — 카페와 쇼핑몰에 일을 맡기는 8요소 프레임워크</h3>
+        <p>한 줄 질문에서 출발해 역할·목표·정책·대상·말투·지식·형식·제약을 하나씩 더하고, 자기일관성·샘플링 투표·REACT·RAG·생각트리 같은 고급 기법까지 올라갑니다.</p>
+        <div class="tags"><span class="on">공개</span><span>실험 8종</span><span>대결 1판</span><span>퀴즈 12문항</span><span>지식 색인</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://adminmrobo.github.io/Gen_AI_strategy_ch05/05_startup_prompt.html">
+      <img src="https://adminmrobo.github.io/Gen_AI_strategy_ch05/thumb_05.webp" width="600" height="400" alt="장부 탑을 둘러싼 네 캐릭터" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph&quot;>5장 저장소에서 보기</div>'">
+      <div class="body">
+        <span class="chap"><i>5</i>제5장 · 프롬프트 엔지니어링 활용</span>
+        <h3>프롬프트로 창업 장부 미리 써 보기 — 카페·패션몰 업종분석</h3>
+        <p>아이디어 검증부터 브랜딩까지 다섯 단계. 패션몰 전환 퍼널의 민감도와 카페 손익을 직접 계산하고, 그 계산을 이끌어 낼 프롬프트를 여덟 요소로 조립합니다.</p>
+        <div class="tags"><span class="on">공개</span><span>이전 장 · 다른 저장소</span><span>계산기 5종</span></div>
+      </div>
+    </a>
+    <div class="card" aria-disabled="true">
+      <div class="ph">다음 장 준비 중</div>
+      <div class="body">
+        <span class="chap"><i>·</i>다음 장</span>
+        <h3>준비 중</h3>
+        <p>새 장을 올리면 이 자리에 카드가 생깁니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>이렇게 읽어요</h2>
+  <div class="how">
+    <div><b>1. 사다리 순서대로</b><p>칸마다 앞 칸이 못 푼 문제를 풀고, 자기 한계로 끝나 다음 칸을 부릅니다.</p></div>
+    <div><b>2. 직접 바꿔 보기</b><p>요소를 켜고 끄고 슬라이더를 움직여 보세요. 실험은 모두 설명용 모형이며 실제 AI를 부르지 않습니다.</p></div>
+    <div><b>3. 가져가기</b><p>각 페이지 끝의 꾸러미에서 개념 지도(JSON-LD·Turtle·CSV)와 인용 정보(BibTeX·RIS)를 내려받을 수 있습니다.</p></div>
+  </div>
+
+  <h2>등장인물</h2>
+  <div class="cast">
+    <div><b style="color:#b07cff">박사</b><span>해설자 · 심판</span></div>
+    <div><b style="color:#ff86b8">조수(하루)</b><span>실험 진행 · 숫자 발표</span></div>
+    <div><b style="color:#ff8a8a">초파리 연구원</b><span>의심하는 쪽</span></div>
+    <div><b style="color:#57d0dc">Money-Robo</b><span>확신하는 쪽</span></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>글 · 안상선 ((주)M-Robo 대표) · Ahn Sangsun</p>
+  <p>캐릭터: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> · 제작 도구: <a href="https://github.com/adminmrobo/ahnboat_lab_explainer">ahnboat_lab_explainer</a> (ai-lab-explainer 스킬)</p>
+  <p>표지 그림은 Genspark로 생성했습니다. 해설 페이지의 실험과 계산 결과는 교육용 예시이며 실제 창업 판단의 근거가 아닙니다.</p>
+</div></footer>
+</body>
+</html>
