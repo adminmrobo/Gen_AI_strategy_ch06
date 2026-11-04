@@ -5,10 +5,17 @@
 | 페이지 | 생성형AI활용전략_6장.html |
 | 모드 / 주 앵커 | 교과서 / D 생활·현장: 밤의 연구실 안 카페 카운터와 쇼핑몰 MD 책상 |
 | 시즌 | 기본 |
-| 대결 | "카페 창업 계획, 한 줄 프롬프트로 충분할까?" → 결과 R (Money-Robo 승), 차이 0.60 (0.31 대 0.91) |
+| 대결 | "카페 창업 계획, 한 줄 프롬프트로 충분할까?" → 결과 R (주판봇 승), 차이 0.60 (0.31 대 0.91) |
 | 새로 그릴 그림 | 남은 것 없음 (sc_06_hero는 선택 — 지금은 캐릭터 팩 무대). cover_06 · thumb_06 · og_06은 받아서 반영함 (2026-11-03) |
 | 재사용 | 표정 13키 — 캐릭터 팩 fruitfly-lab-expressions @ ea5da3f, 96px 15장 73 KB를 페이지에 넣음 |
 | 그림이 없을 때 | 페이지는 픽셀 지도와 캔버스 장면으로 이미 완성 상태 |
+
+## 0-1. 로봇 교체 (2026-11-04)
+- 연구실 로봇 Money-Robo → **주판봇**(외국어판 AbaBot). 베이지색 상자형 CRT 몸체, 짙은 초록 화면에 민트 픽셀 눈·입, 주판알 안테나, 회색 마디형 팔, 무한궤도, 나무 주판.
+- 표정 그림: 캐릭터 팩 v1.1(`fruitfly-lab-expressions` @ `107ce63`의 `images/jupanbot`)로 다시 뽑았다. 키 이름(`robo_coin` 등)은 그대로, 그림만 주판봇.
+- 픽셀 대체 그림: 스킬 부록 A-3 지도로 바꿨다.
+- **cover_06 · thumb_06 · og_06**: 예전 표지에 하얀 Money-Robo가 있어 내렸다. 지금은 캐릭터 팩 그림 넷을 칠판 앞에 세운 **임시 표지**(1600 WebP 61 KB)다. `COVER_06_prompt_startup.md`의 새 지시문으로 다시 생성해 받으면 18-15 절차로 바꾼다 (status: `redo`).
+- sc_06_hero 무대의 로봇 그림도 주판봇(robo_e16)으로 바꿨다.
 
 ## 0. 반영 기록 (2026-11-03)
 - **cover_06**: 16:9, 네 캐릭터 외형 일치, 칠판·장부·쇼핑백에 글자 없음. 1600 WebP(140 KB)를 단일 파일 규칙(18-14-5)대로 base64 `src` 하나로 넣었다. 390·768·1280 폭에서 얼굴 잘림 없고 칩이 얼굴을 가리지 않는다. 작은 흠: 로봇 금화에 "?" 무늬가 있다(읽히는 글자는 아님).
@@ -59,8 +66,8 @@
 |---|---|
 | 판 · 크기 | E · 1200×800 (2배 2400×1600 가능) |
 | 배경 | 그림 전체 |
-| 구도 | 왼쪽 카페 카운터 앞에 초파리 연구원(오른쪽을 봄), 오른쪽 MD 책상 옆에 Money-Robo(왼쪽을 봄), 가운데 뒤 칠판 앞에 박사, 오른쪽 앞에 조수. 중요한 것은 위쪽 62% 안에 |
-| 표정·몸짓 | 박사 doc_think(턱에 손), 초파리 fly_point(한쪽 겹눈 가늘게, 칠판 가리킴), Money-Robo robo_coin(금화를 반짝 들어 보임), 조수 asst_ledger(줄무늬 장부와 펜) |
+| 구도 | 왼쪽 카페 카운터 앞에 초파리 연구원(오른쪽을 봄), 오른쪽 MD 책상 옆에 주판봇(왼쪽을 봄), 가운데 뒤 칠판 앞에 박사, 오른쪽 앞에 조수. 중요한 것은 위쪽 62% 안에 |
+| 표정·몸짓 | 박사 doc_think(턱에 손), 초파리 fly_point(한쪽 겹눈 가늘게, 칠판 가리킴), 주판봇 robo_coin(주판알을 반짝 튕겨 보임), 조수 asst_ledger(줄무늬 장부와 펜) |
 | 소품 | 칠판의 여덟 칸 빈 주문 카드(파랑 2칸·분홍 4칸·초록 2칸, 글자 없음), 김이 나는 커피잔, 쇼핑백과 옷걸이 랙 |
 | 빛·분위기 | 밤의 보라 조명, 칠판 카드에 따뜻한 노란 빛이 모임, 시험관 선반의 분홍·초록 작은 빛 |
 | 피할 것 | 승패 암시(결과 전 장면), 칠판·장부·쇼핑백의 글자와 로고, 실제 카페·패션 브랜드, 현미경 |
@@ -69,7 +76,7 @@
 
 **프롬프트 (복사해서 사용)**
 ```
-16-bit RPG style pixel art, bold dark outline, 2–3 tone shading, small highlights, consistent with the reference images, cozy night laboratory mood, purple light, soft magenta and green fluorescent accents, 3:2 landscape scene, medium brightness, a small cafe counter with a steaming coffee cup and bean jars on the left facing a fashion buyer's desk with a clothing rack and shopping bags on the right, both inside the same night lab world, at the back center a blank chalkboard with an order card of eight empty colored slots (two blue, four magenta, two green) glowing with warm yellow light, chibi scientist with round glasses and black hair with one white streak in a white lab coat over black vest and tie standing in front of the chalkboard with a hand on his chin, anthropomorphic fruit fly researcher with black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat and transparent wings standing by the cafe counter on the left, facing right, one eye narrowed, pointing at the card, round white floating robot with a short antenna, black face screen with yellow pixel eyes and a blue chest light, no legs and an oval shadow below, on the right facing left, holding up a shiny gold coin, girl researcher with pink hair in two round buns with a navy streak, blue eyes, white lab coat over lavender hoodie and jeans in the front right holding a striped ledger and a pen, curious and friendly mood before any result, no text, no letters, no numbers, no logos, no weapons, no cigarettes, no alcohol, no blood, no real brands
+16-bit RPG style pixel art, bold dark outline, 2–3 tone shading, small highlights, consistent with the reference images, cozy night laboratory mood, purple light, soft magenta and green fluorescent accents, 3:2 landscape scene, medium brightness, a small cafe counter with a steaming coffee cup and bean jars on the left facing a fashion buyer's desk with a clothing rack and shopping bags on the right, both inside the same night lab world, at the back center a blank chalkboard with an order card of eight empty colored slots (two blue, four magenta, two green) glowing with warm yellow light, chibi scientist with round glasses and black hair with one white streak in a white lab coat over black vest and tie standing in front of the chalkboard with a hand on his chin, anthropomorphic fruit fly researcher with black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat and transparent wings standing by the cafe counter on the left, facing right, one eye narrowed, pointing at the card, boxy beige retro CRT-monitor robot with a dark green screen face with mint pixel eyes and mouth, a short antenna topped with a red-brown abacus bead, gray segmented arms and two small tank treads, on the right facing left, holding a wooden abacus and flicking one shiny bead, girl researcher with pink hair in two round buns with a navy streak, blue eyes, white lab coat over lavender hoodie and jeans in the front right holding a striped ledger and a pen, curious and friendly mood before any result, no text, no letters, no numbers, no logos, no weapons, no cigarettes, no alcohol, no blood, no real brands
 ```
 
 ### 3-3. 공용 표정 중 "필요" 키 (IMG_00_index.md가 없을 때만 여기서 만든다)
@@ -118,7 +125,7 @@
   "season": "default",
   "duel": {"result": "R", "gap": 0.60},
   "images": [
-    {"key":"cover_06","plate":"L","size":[1920,1080],"status":"done","received":"2026-11-03","bytes":{"1600":143360,"960":76800},"priority":"P1","slot":"cover","fallback":"canvas-pixel-four","alt":"밤의 연구실에서 네 캐릭터가 카페 카운터와 쇼핑몰 책상 사이의 여덟 칸 빈 주문 카드를 바라보는 표지"},
+    {"key":"cover_06","plate":"L","size":[1920,1080],"status":"redo","note":"Money-Robo가 그려진 표지라 내림. 임시 표지(캐릭터 팩 합성) 사용 중","priority":"P1","slot":"cover","fallback":"canvas-pixel-four","alt":"밤의 연구실에서 네 캐릭터가 카페 카운터와 쇼핑몰 책상 사이의 여덟 칸 빈 주문 카드를 바라보는 표지"},
     {"key":"sc_06_hero","plate":"E","size":[1200,800],"status":"new","priority":"P1","slot":"hero-stage","fallback":"canvas-scene","alt":"카페 카운터와 쇼핑몰 책상 사이, 여덟 칸 빈 주문 카드가 붙은 칠판을 네 캐릭터가 바라보는 연구실 장면"},
     {"key":"doc_think","plate":"A","size":[192,192],"status":"shared-needed","priority":"P1","slot":"hero-dialog","fallback":"doc_front","alt":""},
     {"key":"doc_magic","plate":"A","size":[192,192],"status":"shared-needed","priority":"P2","slot":"lv5-say","fallback":"doc_front","alt":""},
@@ -133,8 +140,8 @@
     {"key":"robo_coin","plate":"D","size":[180,200],"status":"reuse","slot":"duel-before","fallback":"robo_smile","alt":""},
     {"key":"robo_smile","plate":"D","size":[180,200],"status":"reuse","slot":"cast","alt":""},
     {"key":"robo_happy","plate":"D","size":[180,200],"status":"reuse","slot":"duel-after","fallback":"robo_smile","alt":""},
-    {"key":"thumb_06","plate":"I","size":[600,400],"status":"done","priority":"P2","slot":"index-card","fallback":"color-card","alt":"프롬프트로 창업하기 목차 카드"},
-    {"key":"og_06","plate":"K","size":[1200,630],"status":"done","priority":"P3","slot":"og","fallback":"none","alt":"프롬프트로 창업하기 공유 미리보기"}
+    {"key":"thumb_06","plate":"I","size":[600,400],"status":"redo","priority":"P2","slot":"index-card","fallback":"color-card","alt":"프롬프트로 창업하기 목차 카드"},
+    {"key":"og_06","plate":"K","size":[1200,630],"status":"redo","priority":"P3","slot":"og","fallback":"none","alt":"프롬프트로 창업하기 공유 미리보기"}
   ]
 }
 ```

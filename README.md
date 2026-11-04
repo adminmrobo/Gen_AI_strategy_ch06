@@ -1,7 +1,7 @@
 # 생성형 AI 활용 전략 — AI 연구실 해설
 
 강의 **「생성형 AI 활용 전략」** 교안을 장마다 하나의 인터랙티브 해설 페이지로 옮긴 시리즈입니다.
-박사 · 조수(하루) · 초파리 연구원 · Money-Robo 네 캐릭터가 진행하고, 실험과 대결, 확인 퀴즈로 내용을 직접 확인합니다.
+박사 · 조수(하루) · 초파리 연구원 · 주판봇 네 캐릭터가 진행하고, 실험과 대결, 확인 퀴즈로 내용을 직접 확인합니다.
 
 글 · 안상선 ((주)M-Robo 대표) · Ahn Sangsun
 
@@ -19,7 +19,7 @@
 ### 제6장 페이지 구성
 
 - **사다리 다섯 칸:** ① 한 줄 질문(프롬프트 조립기) → ② 역할·목표(SMART 판정기) → ③ 정책·대상·말투·지식(세그먼트 바꿔 끼우기) → ④ 형식·제약(예산 제약 실험) → ⑤ 고급 기법(네이밍 가중치 채점 · 가격 세 접근 통합 · REACT 세 바퀴)
-- **대결:** 카페 창업 계획을 한 줄 프롬프트(초파리 연구원)로 쓸까, 8요소 프롬프트(Money-Robo)로 쓸까. 판정 기준은 말하지 않은 요구 조건 8개의 적중률 (시드 고정 100회)
+- **대결:** 카페 창업 계획을 한 줄 프롬프트(초파리 연구원)로 쓸까, 8요소 프롬프트(주판봇)로 쓸까. 판정 기준은 말하지 않은 요구 조건 8개의 적중률 (시드 고정 100회)
 - **확인 퀴즈:** 12문항 (계산 문항 3개)
 - **지식 색인·꾸러미:** 개념 83개 · 관계 129개. JSON · JSON-LD · Turtle · CSV · CSL-JSON · BibTeX · RIS를 ZIP 하나로 내려받기
 
@@ -80,9 +80,9 @@ SNS 공유 미리보기가 그림을 가져가려면 `og:image`가 전체 주소
 
 ## 크레딧
 
-- 캐릭터: [adminmrobo/fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) (캐릭터 팩 @ `ea5da3f`)
+- 캐릭터: [adminmrobo/fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) (캐릭터 팩 v1.1 @ `107ce63`, 주판봇 포함)
 - 제작 도구: [adminmrobo/ahnboat_lab_explainer](https://github.com/adminmrobo/ahnboat_lab_explainer) — ai-lab-explainer 스킬
-- 표지 그림: Genspark로 생성
+- 표지 그림: 지금은 캐릭터 팩 그림으로 만든 임시 표지입니다. 주판봇이 나오는 새 표지는 `docs/COVER_06_prompt_startup.md` 지시문으로 생성할 예정입니다
 - 글꼴: IBM Plex Sans KR (Google Fonts, SIL Open Font License)
 
 ## 라이선스
