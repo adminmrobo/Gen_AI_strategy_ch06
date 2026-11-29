@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "gen_ai_strategy_ch06_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生成AI活用戦略 — AI研究室 解説</title>
+<meta name="description" content="A table of contents for the series that turned the lecture handout 'Generative AI Strategy' into an interactive commentary page, hosted by Dr., Assistant (Haru), the fruit fly researcher, and the abacus bot">
+<meta name="author" content="Ahn Sangsun（株式会社M-Robo 代表）">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生成AI活用戦略 — AI研究室 解説">
+<meta property="og:description" content="Read one lecture handout as a commentary page with a calculator, duels, and quizzes">
+<meta property="og:image" content="og_06.webp">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;
+  --gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--accent:#c48a5a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.cover{position:relative;margin:0;aspect-ratio:16/9;max-height:62vh;width:100%;overflow:hidden;background:linear-gradient(160deg,#1b1533,#13141f);border-bottom:1px solid var(--rule)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(19,20,31,.9))}
+@media (max-width:600px){.cover{max-height:none}}
+header.hero{padding:36px 0 12px}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+.byline{color:var(--muted);font-size:14px}
+.lead{color:var(--muted);max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--gfp);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card,a.card:hover{transition:none;transform:none}}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;flex:none}
+.card .ph{aspect-ratio:3/2;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1c1e2d 0 14px,#202336 14px 28px);color:var(--muted);font-size:14px}
+.card .body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.chap{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--amber);font-weight:700}
+.chap i{display:inline-grid;place-items:center;width:30px;height:33px;background:var(--panel2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-style:normal;font-size:14px}
+.card h3{margin:0;font-size:18px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--rule)}
+.tags span.on{color:var(--gfp);border-color:rgba(94,227,156,.45)}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cast div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.cast b{display:block}
+.cast span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.how b{color:var(--amber)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:28px 0 48px;color:var(--muted);font-size:14px}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="cover" data-img="cover_index">
+  <img src="cover_06_960.webp" width="960" height="540" alt="夜の研究室で、博士・助手・ショウジョウバエ研究員・アバボットが、八つの空の指示カードが貼られたボードの前に立つ表紙" fetchpriority="high" decoding="async">
+</header>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">AI Lab Commentary · lecture series</div>
+  <h1>Generative AI strategy</h1>
+  <p class="byline">文 · Ahn Sangsun（株式会社M-Robo 代表）</p>
+  <p class="lead">One lecture handout has been turned into a single commentary page. Dr., Assistant (Haru), the fruit fly researcher, and the abacus bot guide you, you move the calculator yourself, and the core is confirmed through a duel between two characters. Each page opens directly in the browser with no installation.</p>
+</div></header>
+
+<main class="wrap">
+  <h2>Contents</h2>
+  <div class="grid">
+    <a class="card" href="06_prompt_startup.html">
+      <img src="thumb_06.webp" width="600" height="400" alt="Dr. and the assistant, fruit fly researcher, and abacus bot in front of the eight-box work card" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="chap"><i>6</i>Chapter 6 · Applying prompt engineering</span>
+        <h3>起業をプロンプトで試す — カフェとECに仕事を任せる8要素フレームワーク</h3>
+        <p>Starting from a one-line question, add role, goal, policy, audience, tone, knowledge, format, and constraints one by one, then climb to advanced techniques such as self-consistency, sampling vote, REACT, RAG, and thought tree.</p>
+        <div class="tags"><span class="on">公開</span><span>実験 8本</span><span>対決 1回</span><span>クイズ 12問</span><span>知識索引</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://adminmrobo.github.io/Gen_AI_strategy_ch05/05_startup_prompt.html">
+      <img src="https://adminmrobo.github.io/Gen_AI_strategy_ch05/thumb_05.webp" width="600" height="400" alt="帳簿タワーを囲む4人のキャラクター" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph&quot;>第5章リポジトリで見る</div>'">
+      <div class="body">
+        <span class="chap"><i>5</i>第5章 · プロンプトエンジニアリングの活用</span>
+        <h3>プロンプトで起業の帳簿を先に書いてみる — カフェ・ファッションモール業種分析</h3>
+        <p>アイデア検証からブランディングまで五つの段階。ファッションモールの転換ファネルの感度分析と、カフェの損益を直接計算し、その計算を引き出すプロンプトを八つの要素で組み立てます。</p>
+        <div class="tags"><span class="on">公開</span><span>前の章 · 別リポジトリ</span><span>計算機 5種</span></div>
+      </div>
+    </a>
+    <div class="card" aria-disabled="true">
+      <div class="ph">次章準備中</div>
+      <div class="body">
+        <span class="chap"><i>·</i>次の章</span>
+        <h3>準備中</h3>
+        <p>新しい章を上げると、この場所にカードができます。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>この読み方</h2>
+  <div class="how">
+    <div><b>1. はしごの順に</b><p>マスごとに前のマスが解けなかった問題を解き、自分の限界で終わって次のマスを呼びます。</p></div>
+    <div><b>2. 自分で変えてみる</b><p>要素のオン・オフやスライダーを動かしてみてください。実験はすべて説明用のモデルで、実際のAIは呼び出しません。</p></div>
+    <div><b>3. 持ち帰る</b><p>各ページ末尾のパッケージから、概念マップ(JSON-LD·Turtle·CSV)と引用情報(BibTeX·RIS)をダウンロードできます。</p></div>
+  </div>
+
+  <h2>登場人物</h2>
+  <div class="cast">
+    <div><b style="color:#b07cff">博士</b><span>解説者 · 審判</span></div>
+    <div><b style="color:#ff86b8">助手（ハル）</b><span>実験の進行 · 数字の発表</span></div>
+    <div><b style="color:#ff8a8a">ショウジョウバエ研究員</b><span>疑う側</span></div>
+    <div><b style="color:#57d0dc">アバボット</b><span>確信する側</span></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>執筆 · 安尚善（株式会社M-Robo 代表） · Ahn Sangsun</p>
+  <p>キャラクター: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> · 制作ツール: <a href="https://github.com/adminmrobo/ahnboat_lab_explainer">ahnboat_lab_explainer</a> (ai-lab-explainer スキル)</p>
+  <p>解説ページの実験と計算結果は教育用の例示であり、実際の起業判断の根拠ではありません。</p>
+</div></footer>
+</body>
+</html>

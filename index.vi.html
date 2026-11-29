@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "gen_ai_strategy_ch06_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chiến lược ứng dụng AI tạo sinh — Giải thích Phòng thí nghiệm AI</title>
+<meta name="description" content="Mục lục loạt bài chuyển giáo trình &quot;Chiến lược ứng dụng AI tạo sinh&quot; thành trang giải thích tương tác do Tiến sĩ, Trợ lý (Haru), Nhà nghiên cứu Ruồi giấm và AbaBot dẫn dắt">
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chiến lược ứng dụng AI tạo sinh — Giải thích Phòng thí nghiệm AI">
+<meta property="og:description" content="Đọc một trang giáo trình như trang giải thích có máy tính, đối đầu và câu đố">
+<meta property="og:image" content="og_06.webp">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13141f;--panel:#1c1e2d;--panel2:#25283a;--rule:#363a52;--text:#eceaf3;--muted:#9d9bb8;
+  --gfp:#5ee39c;--amber:#f1b646;--info:#82b8ff;--accent:#c48a5a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--info)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.cover{position:relative;margin:0;aspect-ratio:16/9;max-height:62vh;width:100%;overflow:hidden;background:linear-gradient(160deg,#1b1533,#13141f);border-bottom:1px solid var(--rule)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(19,20,31,.9))}
+@media (max-width:600px){.cover{max-height:none}}
+header.hero{padding:36px 0 12px}
+.kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:.2em 0 .3em}
+.byline{color:var(--muted);font-size:14px}
+.lead{color:var(--muted);max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--gfp);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card,a.card:hover{transition:none;transform:none}}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;flex:none}
+.card .ph{aspect-ratio:3/2;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1c1e2d 0 14px,#202336 14px 28px);color:var(--muted);font-size:14px}
+.card .body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.chap{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--amber);font-weight:700}
+.chap i{display:inline-grid;place-items:center;width:30px;height:33px;background:var(--panel2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-style:normal;font-size:14px}
+.card h3{margin:0;font-size:18px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--rule)}
+.tags span.on{color:var(--gfp);border-color:rgba(94,227,156,.45)}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cast div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.cast b{display:block}
+.cast span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.cast{grid-template-columns:repeat(2,1fr)}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.how b{color:var(--amber)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:28px 0 48px;color:var(--muted);font-size:14px}
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header class="cover" data-img="cover_index">
+  <img src="cover_06_960.webp" width="960" height="540" alt="Bìa: phòng thí nghiệm ban đêm, Tiến sĩ, trợ lý, Nhà nghiên cứu Ruồi giấm và AbaBot đứng trước bảng có tám ô thẻ lệnh trống" fetchpriority="high" decoding="async">
+</header>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Giải thích Phòng thí nghiệm AI · Loạt bài</div>
+  <h1>Chiến lược ứng dụng AI tạo sinh</h1>
+  <p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo)</p>
+  <p class="lead">Đã chuyển một trang giáo trình thành một trang giải thích. Tiến sĩ, Trợ lý (Haru), Nhà nghiên cứu Ruồi giấm và AbaBot dẫn dắt; bạn có thể trực tiếp thao tác máy tính và xác nhận điểm chính qua đối đầu giữa hai nhân vật. Mỗi trang mở trực tiếp trên trình duyệt mà không cần cài đặt.</p>
+</div></header>
+
+<main class="wrap">
+  <h2>Mục lục</h2>
+  <div class="grid">
+    <a class="card" href="06_prompt_startup.html">
+      <img src="thumb_06.webp" width="600" height="400" alt="Tiến sĩ, Trợ lý, Nhà nghiên cứu Ruồi giấm và AbaBot trước thẻ giao việc tám ô" loading="lazy" decoding="async">
+      <div class="body">
+        <span class="chap"><i>6</i>Chương 6 · Ứng dụng kỹ thuật prompt</span>
+        <h3>Khởi nghiệp với prompt — khung 8 yếu tố giao việc cho quán cà phê và shop thời trang</h3>
+        <p>Bắt đầu từ một câu hỏi một dòng, thêm từng yếu tố vai trò·mục tiêu·chính sách·đối tượng·giọng điệu·kiến thức·định dạng·ràng buộc, rồi đi lên tới các kỹ thuật nâng cao như tự nhất quán·bỏ phiếu lấy mẫu·REACT·RAG·cây suy nghĩ.</p>
+        <div class="tags"><span class="on">Công khai</span><span>8 thí nghiệm</span><span>1 trận đối đầu</span><span>12 câu hỏi trắc nghiệm</span><span>Chỉ mục tri thức</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://adminmrobo.github.io/Gen_AI_strategy_ch05/05_startup_prompt.html">
+      <img src="https://adminmrobo.github.io/Gen_AI_strategy_ch05/thumb_05.webp" width="600" height="400" alt="Bốn nhân vật xung quanh tháp sổ sách" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;ph&quot;>Xem trong kho chương 5</div>'">
+      <div class="body">
+        <span class="chap"><i>5</i>Chương 5 · Ứng dụng kỹ thuật prompt</span>
+        <h3>Viết trước sổ sách khởi nghiệp bằng prompt — phân tích ngành quán cà phê và trung tâm thời trang trực tuyến</h3>
+        <p>Năm bước từ kiểm chứng ý tưởng đến xây dựng thương hiệu. Tự tính độ nhạy của phễu chuyển đổi trung tâm thời trang và lãi lỗ quán cà phê, rồi lắp ghép prompt tám yếu tố để dẫn dắt những phép tính đó.</p>
+        <div class="tags"><span class="on">Công khai</span><span>Chương trước · kho khác</span><span>5 máy tính</span></div>
+      </div>
+    </a>
+    <div class="card" aria-disabled="true">
+      <div class="ph">Chương tiếp theo đang chuẩn bị</div>
+      <div class="body">
+        <span class="chap"><i>·</i>Chương tiếp theo</span>
+        <h3>Đang chuẩn bị</h3>
+        <p>Khi đăng chương mới, thẻ sẽ xuất hiện ở đây.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Cách đọc</h2>
+  <div class="how">
+    <div><b>1. Theo thang bậc</b><p>Mỗi bậc giải bài mà bậc trước chưa giải được, và khi chạm giới hạn của mình thì chuyển sang bậc kế tiếp.</p></div>
+    <div><b>2. Tự thay đổi thử</b><p>Bật tắt từng yếu tố và kéo thanh trượt. Các thí nghiệm đều là mô hình minh họa và không gọi AI thật.</p></div>
+    <div><b>3. Mang đi</b><p>Ở cuối mỗi trang có gói tải về: bản đồ khái niệm (JSON-LD·Turtle·CSV) và thông tin trích dẫn (BibTeX·RIS).</p></div>
+  </div>
+
+  <h2>Nhân vật</h2>
+  <div class="cast">
+    <div><b style="color:#b07cff">Tiến sĩ</b><span>Người giải thích · trọng tài</span></div>
+    <div><b style="color:#ff86b8">Trợ lý (Haru)</b><span>Tiến hành thí nghiệm · công bố số liệu</span></div>
+    <div><b style="color:#ff8a8a">Nhà nghiên cứu Ruồi giấm</b><span>Bên hoài nghi</span></div>
+    <div><b style="color:#57d0dc">AbaBot</b><span>Bên tin tưởng chắc chắn</span></div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo) · Ahn Sangsun</p>
+  <p>Nhân vật: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> · Công cụ tạo: <a href="https://github.com/adminmrobo/ahnboat_lab_explainer">ahnboat_lab_explainer</a> (kỹ năng ai-lab-explainer)</p>
+  <p>Kết quả thí nghiệm và tính toán trên trang giải thích chỉ là ví dụ phục vụ giảng dạy, không phải căn cứ cho quyết định khởi nghiệp thực tế.</p>
+</div></footer>
+</body>
+</html>
